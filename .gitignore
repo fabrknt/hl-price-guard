@@ -5,3 +5,5 @@ cache/
 cases/papertrade-20261010/binance-klines.json
 __pycache__/
 measure/offhours-gaps-data.json
+crates/price-guard/target/
+crates/price-guard/Cargo.lock

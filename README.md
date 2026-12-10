@@ -121,9 +121,16 @@ their own oracle. For that, add an independent reference, the jump latch and a c
 
 Bounds and caps per asset: `docs/safe-limits.md`. Pin a tag, not `main` (see Versions).
 
+## Rust (Solana programs, keepers)
+[`crates/price-guard`](crates/price-guard) has the checks that read no chain: `diff_bps`, `check_ref`
+(an independent reference, with staleness), `JumpLatch`, `Rolling` and `safe_cap`, with the same
+semantics, `no_std` and no dependencies, time passed in. Install it from a tag
+(`price-guard = { git = "https://github.com/psyto/hl-price-guard", tag = "v0.5.0" }`); its README
+has the table and an example.
+
 ## Scope
 Scope: reading prices, detecting deviation (BBO, mark), an independent reference, a jump latch, and
-exposure caps. Nothing else: pools, settlement queues, liquidation and UI belong to the apps that use
+exposure caps, on HyperEVM (Solidity) and, for the checks that read no chain, in Rust. Nothing else: pools, settlement queues, liquidation and UI belong to the apps that use
 it (for example Day One, below), and nothing in this repo depends on any of them.
 
 ## How HL prices reach HyperEVM
@@ -267,6 +274,8 @@ purpose, never to the latest commit. hyperevm-lend and hyperevm-perp pin `v0.3.1
   `IPyth` grew: a contract that implements it must add the new function.
 - `v0.4.1` (edbee7e): renames a local in `ExposureBudget.spend(Window ...)` that shadowed `used(Rolling)`,
   removing solc warning 2519 for consumers. No behaviour change.
+- `v0.5.0`: adds `crates/price-guard`, the Rust crate (`diff_bps`, `check_ref`, `JumpLatch`, `Rolling`,
+  `safe_cap`). No change to the Solidity library.
 
 ## Tests
 `forge test`. Precompiles are mocked at their real addresses with mainnet values (`HLTest`, the
@@ -298,6 +307,8 @@ the suite on pushes to `main` and pull requests, and the live check then and dai
   and a rolling cap the way docs/safe-limits.md recommends, run through Papertrade- and
   SKHX-like moves. A starting point for apps, not part of the library.
 - Each fuzz test was shown to fail when the check it covers is removed or weakened.
+- `crates/price-guard`: `cargo test`, the same properties and the `Rolling` unit tests in Rust, each
+  of nine checks shown to fail a test when removed (its README); CI runs it and a `no_std` build.
 - Not covered: the library running on HyperEVM itself (it runs locally; only what the precompiles
   and Pyth return is fetched from HyperEVM), and pushes shorter than a minute.
 
