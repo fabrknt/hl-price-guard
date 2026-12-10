@@ -28,7 +28,7 @@ Pin a tag, as for the Solidity library:
 
 ```toml
 [dependencies]
-price-guard = { git = "https://github.com/psyto/hl-price-guard", tag = "v0.5.0" }
+price-guard = { git = "https://github.com/fabrknt/hl-price-guard", tag = "v0.5.0" }
 ```
 
 ## Example

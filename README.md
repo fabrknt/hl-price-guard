@@ -125,7 +125,7 @@ Bounds and caps per asset: `docs/safe-limits.md`. Pin a tag, not `main` (see Ver
 [`crates/price-guard`](crates/price-guard) has the checks that read no chain: `diff_bps`, `check_ref`
 (an independent reference, with staleness), `JumpLatch`, `Rolling` and `safe_cap`, with the same
 semantics, `no_std` and no dependencies, time passed in. Install it from a tag
-(`price-guard = { git = "https://github.com/psyto/hl-price-guard", tag = "v0.5.0" }`); its README
+(`price-guard = { git = "https://github.com/fabrknt/hl-price-guard", tag = "v0.5.0" }`); its README
 has the table and an example.
 
 ## Scope
@@ -274,7 +274,7 @@ purpose, never to the latest commit. hyperevm-lend and hyperevm-perp pin `v0.3.1
   `IPyth` grew: a contract that implements it must add the new function.
 - `v0.4.1` (edbee7e): renames a local in `ExposureBudget.spend(Window ...)` that shadowed `used(Rolling)`,
   removing solc warning 2519 for consumers. No behaviour change.
-- `v0.5.0`: adds `crates/price-guard`, the Rust crate (`diff_bps`, `check_ref`, `JumpLatch`, `Rolling`,
+- `v0.5.0` (e3dd640): adds `crates/price-guard`, the Rust crate (`diff_bps`, `check_ref`, `JumpLatch`, `Rolling`,
   `safe_cap`). No change to the Solidity library.
 
 ## Tests
