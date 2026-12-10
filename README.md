@@ -224,6 +224,11 @@ Projects of ours that depend on it through a pinned tag, the way an outside app 
   (Summon needed a staleness check without an HL quote), and fills through `PythRef.readFirstAfter`,
   added for it in `v0.4.0` (a review found that a filler could choose among several fresh prints).
 
+- [Sellable](https://github.com/psyto/sellable): its Solana lending program (`lend/`, Pinocchio) depends
+  on `crates/price-guard` at `e3dd640` (`v0.5.0`'s commit): `JumpLatch` on the price the market's
+  authority posts, and `Rolling` as the daily lending limit (the token's exit, from Sellable's feed).
+  Its LiteSVM tests run the compiled program; the crate was written for it (#4).
+
 All three moved from `v0.2.1` to `v0.3.0` on 2026-11-04 with no change to their contracts and all
 their tests passing. hyperevm-lend and hyperevm-perp hold their test prices in the precompiles' own
 units and had to convert them for `setBook`, which is where `setBookRaw` came from; both moved to
