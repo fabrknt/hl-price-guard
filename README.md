@@ -225,7 +225,7 @@ Projects of ours that depend on it through a pinned tag, the way an outside app 
   added for it in `v0.4.0` (a review found that a filler could choose among several fresh prints).
 
 - [Sellable](https://github.com/psyto/sellable): its Solana lending program (`lend/`, Pinocchio) depends
-  on `crates/price-guard` at `e3dd640` (`v0.5.0`'s commit): `JumpLatch` on the price the market's
+  on `crates/price-guard` at `v0.5.0`: `JumpLatch` on the price the market's
   authority posts, and `Rolling` as the daily lending limit (the token's exit, from Sellable's feed).
   Its LiteSVM tests run the compiled program; the crate was written for it (#4).
 
@@ -257,7 +257,7 @@ little data; use it for research, test deployments and review.
 
 ## Versions
 Tagged `vX.Y.Z`. Apps should pin a tag (as a git submodule at that tag) and move to a new tag on
-purpose, never to the latest commit. hyperevm-lend and hyperevm-perp pin `v0.3.1`, Day One and Shadowbook `v0.4.1`, Summon `v0.4.0` (Used in).
+purpose, never to the latest commit. hyperevm-lend and hyperevm-perp pin `v0.3.1`, Day One and Shadowbook `v0.4.1`, Summon `v0.4.0`, Sellable `v0.5.0` (Used in).
 - `v0.1.0` (b596268): `HLPriceGuard`, `PythRef`, `JumpLatch`, `ExposureBudget` (fixed window).
 - `v0.2.0` (d996453): adds `ExposureBudget.Rolling`, a cap that no stretch of the window can exceed,
   and `reconfigure` that waits on the last spend. Do not pin: a spend at timestamp 0 was treated as
